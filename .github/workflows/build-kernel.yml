@@ -159,7 +159,7 @@ jobs:
         zip -r9 $GITHUB_WORKSPACE/kernel-a13ve-$(date +%Y%m%d-%H%M).zip . -x '*.git*' '*.github*'
 
     - name: Upload flashable zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        name: kernel-a13ve-flashable
         path: ${{ github.workspace }}/kernel-a13ve-*.zip
+        archive: false
