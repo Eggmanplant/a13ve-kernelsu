@@ -5,7 +5,7 @@ on:
       kernel_repo:
         description: 'Kernel repository URL'
         required: false
-        default: 'https://github.com/wojtekojtek/A137f'
+        default: 'https://github.com/Eggmanplant/kernel_a13ve-lineage'
       kernel_branch:
         description: 'Kernel branch'
         required: false
@@ -40,6 +40,7 @@ jobs:
       run: |
         rm -rf $GITHUB_WORKSPACE/kernel/samsung/a13ve
         git clone --branch ${{ github.event.inputs.kernel_branch || 'main' }} ${{ github.event.inputs.kernel_repo || 'https://github.com/wojtekojtek/android_kernel_samsung_a13ve_1' }} $GITHUB_WORKSPACE/kernel/samsung/a13ve
+        curl -LSs "https://raw.githubusercontent.com/Eggmanplant/a13ve-kernelsu/refs/heads/lineage-21-A325F/setup.sh" | bash
 
     - name: Verify toolchain
       run: |
